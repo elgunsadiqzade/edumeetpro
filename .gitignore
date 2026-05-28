@@ -1,0 +1,17 @@
+node_modules
+client/node_modules
+server/node_modules
+
+dist
+client/dist
+server/dist
+
+.env
+.env.local
+
+uploads
+server/uploads
+
+.DS_Store
+npm-debug.log
+package-lock.json

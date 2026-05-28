@@ -1,0 +1,18 @@
+{
+  "name": "edu-meet-pro",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "install:all": "npm config set registry https://registry.npmjs.org/ && npm install && npm install --prefix server && npm install --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "dev:lan": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "cert:dev": "node scripts/generate-https-cert.mjs",
+    "dev:https": "concurrently \"npm run dev --prefix server\" \"npm run dev:https --prefix client\"",
+    "fix:https-deps": "npm config set registry https://registry.npmjs.org/ && npm install --prefix client @vitejs/plugin-basic-ssl@^1.2.0 --save-dev",
+    "fix:npm-registry": "npm config set registry https://registry.npmjs.org/ && npm cache verify"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

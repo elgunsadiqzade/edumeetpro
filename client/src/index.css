@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; background: #0f1115; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; overflow-x: hidden; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-semibold transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-500; }
+.btn-soft { @apply btn bg-white text-slate-800 hover:bg-slate-100 border border-slate-200; }
+.input { @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-500; }
+.card { @apply rounded-3xl bg-white border border-slate-200 shadow-sm; }
+
+.meet-page { @apply min-h-[calc(100dvh-65px)] bg-[#111315] p-2 text-white sm:p-3 lg:p-4; }
+.meet-topbar { @apply mx-auto mb-3 flex max-w-[1900px] items-center justify-between gap-3 rounded-[1.6rem] border border-white/10 bg-[#202124] px-4 py-3 shadow-2xl; }
+.meet-pill { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-black shadow-sm transition; }
+.meet-alert { @apply mx-auto mb-3 max-w-[1900px] rounded-[1.2rem] border border-yellow-300/20 bg-yellow-400/15 px-4 py-3 text-sm font-semibold text-yellow-100; }
+.meet-main-grid { @apply mx-auto grid max-w-[1900px] gap-3 xl:grid-cols-[minmax(0,1fr)_560px]; }
+.meet-video-panel { @apply min-w-0 rounded-[1.6rem] border border-white/10 bg-[#17191c] p-3 shadow-2xl; }
+.meet-workspace { @apply min-w-0 rounded-[1.6rem] border border-white/10 bg-[#f8fafc] p-3 text-slate-950 shadow-2xl; }
+.workspace-tabs { @apply mb-3 grid grid-cols-4 gap-2 rounded-[1.3rem] bg-slate-200/70 p-1; }
+.workspace-tab { @apply inline-flex items-center justify-center gap-2 rounded-[1rem] px-2 py-3 text-sm font-black text-slate-600 transition hover:bg-white/60; }
+.workspace-tab-active { @apply bg-white text-slate-950 shadow-sm; }
+.workspace-content { @apply h-[calc(100dvh-210px)] min-h-[540px] overflow-y-auto pr-1; }
+
+.meet-video-grid { display: grid; gap: 0.75rem; height: calc(100dvh - 260px); min-height: 470px; max-height: 760px; }
+.meet-grid-one { grid-template-columns: 1fr; }
+.meet-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meet-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meet-grid-many { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.video-tile { @apply relative min-h-[210px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#202124] shadow-2xl; aspect-ratio: 16 / 9; }
+.video-tile-teacher { @apply border-emerald-400 ring-2 ring-emerald-400/40; }
+.meet-grid-one .video-tile { @apply min-h-[430px]; }
+.meet-grid-two .video-tile { @apply min-h-[360px]; }
+.meet-grid-four .video-tile { @apply min-h-[260px]; }
+.meet-grid-many .video-tile { @apply min-h-[220px]; }
+
+.meet-controls { @apply sticky bottom-2 z-20 mx-auto mt-3 flex w-fit max-w-full flex-wrap justify-center gap-2 rounded-full border border-white/10 bg-[#202124]/95 p-2 shadow-2xl backdrop-blur; }
+.meet-control { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#3c4043] px-4 font-bold text-white transition hover:bg-[#4b5054]; }
+.meet-control-danger { @apply bg-red-100 text-red-700 hover:bg-red-200; }
+.meet-leave { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-red-600 px-5 font-bold text-white transition hover:bg-red-500; }
+
+@media (max-width: 1279px) {
+  .meet-main-grid { @apply grid-cols-1; }
+  .meet-video-grid { height: auto; min-height: 0; max-height: none; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .workspace-content { height: auto; min-height: 520px; max-height: none; overflow: visible; }
+  .meet-workspace { @apply mb-3; }
+}
+
+@media (max-width: 640px) {
+  .btn, .btn-soft, .btn-primary { @apply rounded-2xl px-3 py-2 text-sm; }
+  .input { @apply px-3 py-2 text-sm; }
+  .meet-page { @apply p-2; }
+  .meet-topbar { @apply rounded-[1.2rem] px-3 py-3; }
+  .meet-main-grid { @apply gap-2; }
+  .meet-video-panel, .meet-workspace { @apply rounded-[1.2rem] p-2; }
+  .meet-video-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+  .video-tile, .meet-grid-one .video-tile, .meet-grid-two .video-tile, .meet-grid-four .video-tile, .meet-grid-many .video-tile { min-height: 220px; border-radius: 1.1rem; }
+  .workspace-tabs { @apply grid-cols-4 gap-1; }
+  .workspace-tab { @apply flex-col gap-1 px-1 py-2 text-[11px]; }
+  .workspace-content { min-height: 480px; }
+  .meet-controls { @apply w-full rounded-[1.2rem]; }
+  .meet-control { @apply min-h-11 flex-1 px-2 text-xs; }
+  .meet-leave { @apply min-h-11 px-4 text-xs; }
+  .meet-control span { @apply hidden; }
+}

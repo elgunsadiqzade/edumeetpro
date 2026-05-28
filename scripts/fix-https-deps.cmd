@@ -1,0 +1,3 @@
+@echo off
+echo Installing HTTPS dev dependency...
+npm install --prefix client @vitejs/plugin-basic-ssl@^1.2.0 --save-dev

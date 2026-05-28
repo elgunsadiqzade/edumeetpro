@@ -1,0 +1,15 @@
+import { FormEvent, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { api, API_URL } from '../services/api';
+import { useAuth } from '../store/auth';
+import type { Meeting, Upload } from '../types';
+
+export function Dashboard() {
+  const { user } = useAuth(); const navigate = useNavigate();
+  const [title, setTitle] = useState('Yeni dərs'); const [joinCode, setJoinCode] = useState(''); const [meetings, setMeetings] = useState<Meeting[]>([]); const [uploads, setUploads] = useState<Upload[]>([]); const [error, setError] = useState('');
+  async function load() { const [m, u] = await Promise.all([api.get('/meetings'), api.get('/uploads')]); setMeetings(m.data); setUploads(u.data); }
+  useEffect(() => { load().catch(() => setError('Məlumatlar yüklənmədi')); }, []);
+  async function create(e: FormEvent) { e.preventDefault(); const { data } = await api.post('/meetings', { title }); navigate(`/meeting/${data.code}`); }
+  function join(e: FormEvent) { e.preventDefault(); if (joinCode.trim()) navigate(`/meeting/${joinCode.trim().toUpperCase()}`); }
+  return <main className="mx-auto max-w-7xl px-4 py-8"><div className="mb-6"><h1 className="text-3xl font-black">Salam, {user?.name}</h1><p className="text-slate-600">Rol: {user?.role}</p></div>{error && <p className="mb-4 rounded-2xl bg-red-50 p-3 text-red-700">{error}</p>}<div className="grid gap-4 lg:grid-cols-3"><form onSubmit={create} className="card space-y-3 p-5"><h2 className="text-xl font-bold">Görüş yarat</h2><input className="input" value={title} onChange={e=>setTitle(e.target.value)} /><button className="btn-primary w-full">Yarat və daxil ol</button></form><form onSubmit={join} className="card space-y-3 p-5"><h2 className="text-xl font-bold">Görüşə qoşul</h2><input className="input" placeholder="Məs: ABCD-WXYZ" value={joinCode} onChange={e=>setJoinCode(e.target.value)} /><button className="btn-primary w-full">Qoşul</button></form><div className="card p-5"><h2 className="text-xl font-bold">Tez keçid</h2><p className="mt-2 text-slate-600">Whiteboard və 3D model bölmələri görüş daxilində aktivdir.</p>{user?.role === 'admin' && <Link to="/admin" className="btn-soft mt-4">Admin panel</Link>}</div></div><section className="mt-8 grid gap-4 lg:grid-cols-2"><div className="card p-5"><h2 className="mb-3 text-xl font-bold">Görüş tarixçəsi</h2><div className="space-y-2">{meetings.length === 0 && <p className="text-slate-500">Hələ görüş yoxdur.</p>}{meetings.map(m => <Link key={m._id} to={`/meeting/${m.code}`} className="block rounded-2xl border p-4 hover:bg-slate-50"><b>{m.title}</b><p className="text-sm text-slate-500">Kod: {m.code}</p></Link>)}</div></div><div className="card p-5"><h2 className="mb-3 text-xl font-bold">Yüklənmiş 3D fayllar</h2>{uploads.length === 0 && <p className="text-slate-500">Hələ fayl yoxdur.</p>}{uploads.map(u => <a key={u._id} href={`${API_URL}${u.path}`} className="mb-2 block rounded-2xl border p-4 hover:bg-slate-50"><b>{u.originalName}</b><p className="text-sm text-slate-500">{u.extension} • {(u.size/1024/1024).toFixed(2)} MB</p></a>)}</div></section></main>;
+}
